@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Manual de Inglês A1-B1 — Aprenda do zero, sem enrolação</title>
+<meta name="description" content="E-book com 200 palavras, 13 regras gramaticais e exercícios para quem quer aprender inglês do zero. Aulas particulares disponíveis.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#ECE6D6;
+    --paper-white:#FBF8F0;
+    --ink:#21242B;
+    --ink-soft:#4A4D55;
+    --highlight:#FFD23F;
+    --accent:#2F5233;
+    --accent-dark:#22401F;
+    --rule:#CFC6AC;
+    --rule-strong:#B9AE8D;
+    --max:1080px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'IBM Plex Sans', sans-serif;
+    font-size:17px;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    margin:0;
+    color:var(--ink);
+  }
+  .wrap{max-width:var(--max); margin:0 auto; padding:0 28px;}
+  a{color:inherit;}
+
+  /* ---------- notebook lines background ---------- */
+  .ruled{
+    background-image: repeating-linear-gradient(
+      to bottom,
+      transparent,
+      transparent 38px,
+      var(--rule) 39px,
+      transparent 40px
+    );
+  }
+
+  /* ---------- nav ---------- */
+  header.nav{
+    position:sticky; top:0; z-index:50;
+    background:rgba(236,230,214,0.92);
+    backdrop-filter:blur(6px);
+    border-bottom:1px solid var(--rule-strong);
+  }
+  .nav-inner{
+    max-width:var(--max); margin:0 auto; padding:16px 28px;
+    display:flex; align-items:center; justify-content:space-between;
+  }
+  .brand{
+    font-family:'Fraunces', serif; font-weight:700; font-size:1.15rem;
+    letter-spacing:-0.01em;
+  }
+  .brand span{ background:var(--highlight); padding:0 6px; }
+  .nav-cta{
+    font-family:'IBM Plex Mono', monospace; font-size:0.8rem; font-weight:600;
+    text-decoration:none; border:1.5px solid var(--ink); padding:8px 16px;
+    border-radius:2px; transition:all .15s ease;
+  }
+  .nav-cta:hover{ background:var(--ink); color:var(--paper-white); }
+
+  /* ---------- hero ---------- */
+  .hero{
+    padding:84px 0 70px;
+    position:relative;
+    overflow:hidden;
+  }
+  .hero-grid{
+    display:grid; grid-template-columns: 1.15fr 0.85fr; gap:56px; align-items:center;
+  }
+  .eyebrow{
+    font-family:'IBM Plex Mono', monospace; font-size:0.78rem; letter-spacing:0.08em;
+    text-transform:uppercase; color:var(--accent-dark); font-weight:600;
+    margin-bottom:18px; display:flex; align-items:center; gap:10px;
+  }
+  .eyebrow::before{ content:""; width:22px; height:2px; background:var(--accent-dark); display:inline-block; }
+  .hero h1{
+    font-size:clamp(2.3rem, 4.6vw, 3.4rem);
+    line-height:1.08;
+    letter-spacing:-0.01em;
+  }
+  .hero h1 mark{
+    background:var(--highlight); padding:2px 8px; box-decoration-break:clone;
+    -webkit-box-decoration-break:clone; color:var(--ink);
+  }
+  .hero p.lede{
+    font-size:1.12rem; color:var(--ink-soft); margin-top:22px; max-width:480px;
+  }
+  .hero-ctas{ margin-top:34px; display:flex; gap:14px; flex-wrap:wrap; }
+  .btn{
+    font-family:'IBM Plex Mono', monospace; font-weight:600; font-size:0.92rem;
+    text-decoration:none; padding:14px 26px; border-radius:3px; display:inline-block;
+    transition:transform .15s ease, box-shadow .15s ease;
+  }
+  .btn-primary{ background:var(--accent); color:var(--paper-white); box-shadow:3px 3px 0 var(--ink); }
+  .btn-primary:hover{ transform:translate(-2px,-2px); box-shadow:5px 5px 0 var(--ink); }
+  .btn-ghost{ border:1.5px solid var(--ink); color:var(--ink); }
+  .btn-ghost:hover{ background:var(--ink); color:var(--paper-white); }
+  .price-tag{
+    margin-top:18px; font-family:'IBM Plex Mono', monospace; font-size:0.85rem; color:var(--ink-soft);
+  }
+  .price-tag strong{ color:var(--ink); font-size:1.05rem; }
+
+  /* ---------- flashcard signature element ---------- */
+  .flashcard-wrap{ display:flex; flex-direction:column; align-items:center; gap:14px; }
+  .flashcard{
+    width:100%; max-width:340px; height:230px; perspective:1200px; cursor:pointer;
+  }
+  .flashcard-inner{
+    position:relative; width:100%; height:100%; transition:transform .55s cubic-bezier(.4,.2,.2,1);
+    transform-style:preserve-3d;
+  }
+  .flashcard.flipped .flashcard-inner{ transform:rotateY(180deg); }
+  .face{
+    position:absolute; inset:0; border-radius:8px; backface-visibility:hidden;
+    display:flex; flex-direction:column; justify-content:center; padding:26px;
+    border:1.5px solid var(--ink); box-shadow:5px 5px 0 var(--rule-strong);
+  }
+  .face-front{ background:var(--paper-white); }
+  .face-back{ background:var(--accent); color:var(--paper-white); transform:rotateY(180deg); }
+  .face-tag{
+    font-family:'IBM Plex Mono', monospace; font-size:0.7rem; text-transform:uppercase;
+    letter-spacing:0.08em; opacity:0.65; margin-bottom:10px;
+  }
+  .face-word{ font-family:'Fraunces', serif; font-size:2.1rem; font-weight:600; }
+  .face-meaning{ font-family:'Fraunces', serif; font-size:1.6rem; font-weight:600; margin-bottom:14px; }
+  .face-examples{ font-family:'IBM Plex Mono', monospace; font-size:0.82rem; line-height:1.7; opacity:0.92; }
+  .flashcard-hint{ font-family:'IBM Plex Mono', monospace; font-size:0.78rem; color:var(--ink-soft); }
+  .flashcard-nav{ display:flex; gap:10px; }
+  .fc-btn{
+    font-family:'IBM Plex Mono', monospace; font-size:0.75rem; border:1px solid var(--ink);
+    background:transparent; padding:6px 12px; cursor:pointer; border-radius:2px;
+  }
+  .fc-btn:hover{ background:var(--ink); color:var(--paper-white); }
+
+  /* ---------- section shell ---------- */
+  section{ padding:64px 0; }
+  .section-head{ max-width:620px; margin-bottom:42px; }
+  .section-head .eyebrow{ margin-bottom:10px; }
+  .section-head h2{ font-size:clamp(1.7rem,3vw,2.3rem); line-height:1.15; }
+  .section-head p{ color:var(--ink-soft); margin-top:14px; font-size:1.04rem; }
+
+  /* who it's for */
+  .who-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:22px; }
+  .who-card{
+    background:var(--paper-white); border:1.5px solid var(--ink); border-radius:6px;
+    padding:24px 22px; box-shadow:4px 4px 0 var(--rule-strong);
+  }
+  .who-card .num{ font-family:'IBM Plex Mono', monospace; font-size:0.78rem; color:var(--accent-dark); font-weight:600; }
+  .who-card h3{ font-size:1.12rem; margin:10px 0 8px; }
+  .who-card p{ color:var(--ink-soft); font-size:0.95rem; margin:0; }
+
+  /* whats inside */
+  .inside{ background:var(--paper-white); border-top:1.5px solid var(--rule-strong); border-bottom:1.5px solid var(--rule-strong); }
+  .inside-grid{ display:grid; grid-template-columns:repeat(2,1fr); gap:0; border:1.5px solid var(--ink); border-radius:6px; overflow:hidden; }
+  .inside-item{ padding:30px 28px; border-bottom:1px solid var(--rule); border-right:1px solid var(--rule); }
+  .inside-item:nth-child(even){ border-right:none; }
+  .inside-item:nth-last-child(-n+2){ border-bottom:none; }
+  .inside-item .ic{ font-family:'IBM Plex Mono', monospace; font-size:1.4rem; }
+  .inside-item h3{ font-size:1.1rem; margin:10px 0 8px; }
+  .inside-item p{ color:var(--ink-soft); font-size:0.95rem; margin:0; }
+
+  /* pricing */
+  .pricing-grid{ display:grid; grid-template-columns:1fr 1fr; gap:24px; }
+  .price-card{
+    border:1.5px solid var(--ink); border-radius:8px; padding:34px 30px; background:var(--paper-white);
+    display:flex; flex-direction:column;
+  }
+  .price-card.featured{ background:var(--accent); color:var(--paper-white); box-shadow:6px 6px 0 var(--ink); }
+  .price-card .tag{ font-family:'IBM Plex Mono', monospace; font-size:0.75rem; text-transform:uppercase; letter-spacing:0.06em; opacity:0.75; }
+  .price-card .amount{ font-family:'Fraunces', serif; font-size:2.6rem; font-weight:700; margin:10px 0 4px; }
+  .price-card .amount sup{ font-size:1.1rem; top:-1em; }
+  .price-card ul{ list-style:none; padding:0; margin:18px 0 26px; font-size:0.95rem; }
+  .price-card li{ margin-bottom:9px; padding-left:20px; position:relative; }
+  .price-card li::before{ content:"—"; position:absolute; left:0; }
+  .price-card .btn{ margin-top:auto; text-align:center; }
+  .price-card.featured .btn{ background:var(--paper-white); color:var(--accent-dark); box-shadow:3px 3px 0 var(--ink); }
+
+  /* call to action band */
+  .cta-band{ background:var(--ink); color:var(--paper-white); }
+  .cta-band .wrap{ display:flex; align-items:center; justify-content:space-between; gap:40px; flex-wrap:wrap; padding:56px 28px; }
+  .cta-band h2{ color:var(--paper-white); font-size:clamp(1.5rem,2.6vw,2rem); max-width:480px; }
+  .cta-band p{ color:#BFC2C9; margin-top:10px; max-width:480px; }
+  .cta-band .btn-primary{ background:var(--highlight); color:var(--ink); box-shadow:3px 3px 0 var(--paper-white); }
+  .cta-band .btn-primary:hover{ box-shadow:5px 5px 0 var(--paper-white); }
+
+  /* faq */
+  .faq-item{ border-bottom:1px solid var(--rule-strong); padding:20px 0; }
+  .faq-item h3{ font-size:1.02rem; font-weight:600; font-family:'IBM Plex Sans', sans-serif; }
+  .faq-item p{ color:var(--ink-soft); margin-top:8px; font-size:0.96rem; }
+
+  footer{ padding:40px 0 50px; border-top:1.5px solid var(--rule-strong); }
+  footer .wrap{ display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:14px; }
+  footer p{ font-family:'IBM Plex Mono', monospace; font-size:0.78rem; color:var(--ink-soft); margin:0; }
+
+  @media (max-width:860px){
+    .hero-grid{ grid-template-columns:1fr; }
+    .who-grid{ grid-template-columns:1fr; }
+    .inside-grid{ grid-template-columns:1fr; }
+    .inside-item{ border-right:none !important; }
+    .pricing-grid{ grid-template-columns:1fr; }
+    .cta-band .wrap{ flex-direction:column; align-items:flex-start; }
+  }
+  @media (prefers-reduced-motion: reduce){
+    .flashcard-inner, .btn{ transition:none; }
+  }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav-inner">
+    <div class="brand">ingl<span>ês</span> sem enrolação</div>
+    <a class="nav-cta" href="#aula">Falar sobre aulas</a>
+  </div>
+</header>
+
+<section class="hero ruled">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow">Livro 1 de 3 — A1 ao B1</div>
+      <h1>Você conhece <mark>algumas palavras</mark>.<br>Hora de aprender a juntá-las.</h1>
+      <p class="lede">Um manual direto ao ponto para quem quer aprender inglês do zero: 200 palavras de uso diário, 13 regras gramaticais explicadas sem complicação e exercícios pra fixar de verdade.</p>
+      <div class="hero-ctas">
+        <a class="btn btn-primary" href="#preco">Quero o manual — R$ 14,90</a>
+        <a class="btn btn-ghost" href="#dentro">Ver o que tem dentro</a>
+      </div>
+      <div class="price-tag">38 páginas · PDF · acesso imediato</div>
+    </div>
+
+    <div class="flashcard-wrap">
+      <div class="flashcard" id="flashcard" onclick="this.classList.toggle('flipped')">
+        <div class="flashcard-inner" id="fc-inner">
+          <div class="face face-front">
+            <div class="face-tag">página do manual</div>
+            <div class="face-word" id="fc-word">study</div>
+          </div>
+          <div class="face face-back">
+            <div class="face-tag">significado</div>
+            <div class="face-meaning" id="fc-meaning">estudar</div>
+            <div class="face-examples" id="fc-examples">
+              1. I study every day.<br>
+              2. Do you study English?<br>
+              3. We study together.
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="flashcard-hint">clique no card para virar ↑</div>
+      <div class="flashcard-nav">
+        <button class="fc-btn" onclick="changeCard(-1); event.stopPropagation();">← anterior</button>
+        <button class="fc-btn" onclick="changeCard(1); event.stopPropagation();">próxima →</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="para-quem">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Pra quem é</div>
+      <h2>Se você se identifica com algum desses pontos, este manual é pra você.</h2>
+    </div>
+    <div class="who-grid">
+      <div class="who-card">
+        <div class="num">1</div>
+        <h3>Sabe palavras soltas</h3>
+        <p>Você entende algumas palavras, mas trava na hora de montar uma frase com sentido.</p>
+      </div>
+      <div class="who-card">
+        <div class="num">2</div>
+        <h3>Já tentou apps e desistiu</h3>
+        <p>Cansou de repetir palavras aleatórias sem entender o porquê das frases funcionarem.</p>
+      </div>
+      <div class="who-card">
+        <div class="num">3</div>
+        <h3>Quer começar com método</h3>
+        <p>Prefere um caminho claro — vocabulário, depois gramática, depois prática — em vez de conteúdo solto.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="inside" id="dentro">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">O que tem dentro</div>
+      <h2>Tudo o que você precisa pra sair do zero com uma base de verdade.</h2>
+    </div>
+    <div class="inside-grid">
+      <div class="inside-item">
+        <div class="ic">𝐀𝐛𝐜</div>
+        <h3>200 palavras essenciais</h3>
+        <p>Substantivos, verbos, adjetivos e pronomes do dia a dia, com significado em português e 3 frases de exemplo cada.</p>
+      </div>
+      <div class="inside-item">
+        <div class="ic">¶</div>
+        <h3>13 regras gramaticais</h3>
+        <p>Do verbo to be até Present Perfect e condicional — explicadas em português, com exemplos práticos.</p>
+      </div>
+      <div class="inside-item">
+        <div class="ic">✓</div>
+        <h3>Exercícios em cada regra</h3>
+        <p>Mais de 2 páginas de exercícios por tema, pra fixar o conteúdo antes de avançar.</p>
+      </div>
+      <div class="inside-item">
+        <div class="ic">▶</div>
+        <h3>10 indicações pra praticar</h3>
+        <p>Filmes, séries, livros e canais do YouTube selecionados pro seu nível atual.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="preco">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Investimento</div>
+      <h2>Comece com o manual. Avance com aulas, quando fizer sentido.</h2>
+      <p>O manual te dá a base pra estudar no seu ritmo. Se em algum ponto você sentir que precisa de alguém explicando ao vivo, tirando dúvidas e corrigindo sua pronúncia, as aulas estão aí pra isso.</p>
+    </div>
+    <div class="pricing-grid">
+      <div class="price-card">
+        <div class="tag">Manual A1-B1 — Livro 1</div>
+        <div class="amount">R$ 14<sup>,90</sup></div>
+        <ul>
+          <li>200 palavras com exemplos</li>
+          <li>13 regras gramaticais + exercícios</li>
+          <li>10 indicações de filmes, séries e canais</li>
+          <li>PDF, acesso imediato após a compra</li>
+        </ul>
+        <a class="btn btn-primary" href="#" target="_blank" rel="noopener">Comprar na Kiwify</a>
+      </div>
+      <div class="price-card featured" id="aula">
+        <div class="tag">Aula particular</div>
+        <div class="amount">R$ 50–100<sup>/h</sup></div>
+        <ul>
+          <li>Valor combinado conforme seu orçamento</li>
+          <li>Foco no que você tem mais dificuldade no manual</li>
+          <li>Correção de pronúncia e conversação ao vivo</li>
+          <li>Sem pacote obrigatório — comece com uma aula só</li>
+        </ul>
+        <a class="btn btn-primary" href="#" target="_blank" rel="noopener">Agendar uma conversa</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta-band">
+  <div class="wrap">
+    <div>
+      <h2>Travou em alguma regra do manual?</h2>
+      <p>Me manda uma mensagem contando onde você está e o que está difícil. A gente combina um horário e um valor que caiba no seu orçamento — sem compromisso.</p>
+    </div>
+    <a class="btn btn-primary" href="#" target="_blank" rel="noopener">Conversar agora</a>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Dúvidas</div>
+      <h2>Perguntas frequentes</h2>
+    </div>
+    <div class="faq-item">
+      <h3>Preciso saber alguma coisa de inglês antes?</h3>
+      <p>Não. O manual foi feito pra quem está começando, mesmo que conheça só algumas palavras isoladas.</p>
+    </div>
+    <div class="faq-item">
+      <h3>O manual já me deixa fluente?</h3>
+      <p>Ele te dá a base do nível A1 até o início do B1. É o primeiro de uma coleção de três livros, pensada pra te levar até um inglês intermediário.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Como funcionam as aulas?</h3>
+      <p>Você me chama, conta o que está difícil e combinamos juntos um valor entre R$ 50 e R$ 100 por hora, de acordo com o seu orçamento. Sem pacote fechado, sem compromisso de longo prazo.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Em quanto tempo recebo o material?</h3>
+      <p>Acesso imediato após a confirmação da compra na Kiwify, em formato PDF.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p>Manual de Inglês A1-B1 — Livro 1 de 3</p>
+    <p>feito com cuidado, em português, pra quem está começando.</p>
+  </div>
+</footer>
+
+<script>
+  const cards = [
+    { word:"study", meaning:"estudar", ex:["I study every day.","Do you study English?","We study together."] },
+    { word:"happy", meaning:"feliz", ex:["I am happy today.","She is very happy.","We are happy with the result."] },
+    { word:"there is / there are", meaning:"há / existe", ex:["There is a book on the table.","There are many people here.","Is there any coffee left?"] },
+    { word:"yesterday", meaning:"ontem", ex:["I worked yesterday.","Yesterday was cold.","We met yesterday."] }
+  ];
+  let i = 0;
+  const wordEl = document.getElementById('fc-word');
+  const meaningEl = document.getElementById('fc-meaning');
+  const exEl = document.getElementById('fc-examples');
+  const fc = document.getElementById('flashcard');
+
+  function render(){
+    const c = cards[i];
+    wordEl.textContent = c.word;
+    meaningEl.textContent = c.meaning;
+    exEl.innerHTML = c.ex.map((e,idx)=>`${idx+1}. ${e}`).join("<br>");
+  }
+  function changeCard(dir){
+    fc.classList.remove('flipped');
+    i = (i + dir + cards.length) % cards.length;
+    render();
+  }
+  render();
+</script>
+
+</body>
+</html>
